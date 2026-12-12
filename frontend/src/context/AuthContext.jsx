@@ -17,6 +17,49 @@ export const AuthProvider = ({ children }) => {
     }
   }, [userInfo]);
 
+  useEffect(() => {
+    const interceptor = axios.interceptors.response.use(
+      (response) => response,
+      (error) => {
+        if (error.response?.status === 401) {
+          setUserInfo(null);
+        }
+        return Promise.reject(error);
+      }
+    );
+
+    return () => axios.interceptors.response.eject(interceptor);
+  }, []);
+
+  useEffect(() => {
+    if (!userInfo?.token) return;
+
+    let cancelled = false;
+
+    const validateSession = async () => {
+      try {
+        const { data } = await axios.get("/api/users/profile", {
+          headers: { Authorization: `Bearer ${userInfo.token}` },
+        });
+
+        if (!cancelled) {
+          setUserInfo((current) =>
+            current ? { ...current, ...data, token: current.token } : current
+          );
+        }
+      } catch (error) {
+        if (!cancelled && error.response?.status === 401) {
+          setUserInfo(null);
+        }
+      }
+    };
+
+    validateSession();
+    return () => {
+      cancelled = true;
+    };
+  }, [userInfo?.token]);
+
   const login = async (email, password) => {
     const { data } = await axios.post("/api/users/login", { email, password });
     setUserInfo(data);
