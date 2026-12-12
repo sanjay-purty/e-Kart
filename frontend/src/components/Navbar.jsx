@@ -47,18 +47,18 @@ const Navbar = () => {
 
   return (
     <nav className="bg-white/80 backdrop-blur-md shadow-sm sticky top-0 z-50 border-b border-gray-100">
-      <div className="container mx-auto px-4 py-3">
+      <div className="container mx-auto px-2 sm:px-4 py-2 sm:py-3">
         <div className="flex justify-between items-center">
           
           {/* Logo */}
-          <div className="flex items-center gap-4">
+          <div className="flex items-center gap-2 sm:gap-4">
             <button 
               className="lg:hidden text-gray-700 hover:text-indigo-600"
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
             >
               {isMobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
             </button>
-            <Link to="/" className="text-2xl font-black text-transparent bg-clip-text bg-gradient-to-r from-indigo-600 to-purple-600 flex-shrink-0 tracking-tight">
+            <Link to="/" className="text-xl sm:text-2xl font-black text-transparent bg-clip-text bg-gradient-to-r from-indigo-600 to-purple-600 flex-shrink-0 tracking-tight">
               ShopFlow.
             </Link>
           </div>
@@ -77,7 +77,7 @@ const Navbar = () => {
           </div>
 
           {/* Right Actions */}
-          <div className="flex items-center space-x-4 sm:space-x-5 flex-shrink-0">
+          <div className="flex items-center space-x-1.5 sm:space-x-4 md:space-x-5 flex-shrink-0">
             <div className="hidden sm:block w-48 md:w-64">
               <SearchBar />
             </div>

@@ -32,8 +32,8 @@ const LoginPage = () => {
   };
 
   return (
-    <div className="flex justify-center items-center py-20 px-4">
-      <div className="bg-white p-10 rounded-3xl shadow-[0_8px_30px_rgb(0,0,0,0.08)] w-full max-w-md border border-gray-100 relative overflow-hidden">
+    <div className="flex justify-center items-center py-8 sm:py-20 px-2 sm:px-4">
+      <div className="bg-white p-5 sm:p-10 rounded-2xl sm:rounded-3xl shadow-[0_8px_30px_rgb(0,0,0,0.08)] w-full max-w-md border border-gray-100 relative overflow-hidden">
         {/* Decorative background element */}
         <div className="absolute -top-24 -right-24 w-48 h-48 bg-gradient-to-br from-indigo-500 to-purple-500 rounded-full blur-3xl opacity-20"></div>
         

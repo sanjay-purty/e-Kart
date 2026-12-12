@@ -58,7 +58,7 @@ const ProductPage = () => {
       </Link>
 
       <div className="bg-white rounded-3xl shadow-[0_8px_30px_rgb(0,0,0,0.04)] overflow-hidden flex flex-col md:flex-row border border-gray-100">
-        <div className="md:w-1/2 bg-gray-50/50 flex justify-center items-center p-12">
+        <div className="md:w-1/2 bg-gray-50/50 flex justify-center items-center p-5 sm:p-8 md:p-12">
           <img
             src={product.image || "/product-placeholder.svg"}
             alt={product.name}
@@ -70,13 +70,13 @@ const ProductPage = () => {
           />
         </div>
 
-        <div className="md:w-1/2 p-8 md:p-16 flex flex-col justify-center bg-white relative">
+        <div className="md:w-1/2 p-5 sm:p-8 md:p-12 lg:p-16 flex flex-col justify-center bg-white relative">
           <div className="absolute top-0 right-0 w-32 h-32 bg-gradient-to-br from-indigo-50 to-purple-50 rounded-bl-full -z-10"></div>
           
           <div className="text-xs text-indigo-700 bg-indigo-50 border border-indigo-100 font-black px-3 py-1.5 rounded-lg uppercase tracking-widest inline-block w-max mb-6">
             {product.category}
           </div>
-          <h1 className="text-3xl md:text-5xl font-black text-gray-900 mb-6 leading-tight tracking-tight">
+          <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-black text-gray-900 mb-6 leading-tight tracking-tight">
             {product.name}
           </h1>
           <p className="text-gray-600 text-lg mb-10 leading-relaxed">

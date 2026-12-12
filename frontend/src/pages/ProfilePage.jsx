@@ -77,13 +77,13 @@ const ProfilePage = () => {
   };
 
   return (
-    <div className="max-w-6xl mx-auto py-8 px-4">
+    <div className="max-w-6xl mx-auto py-4 sm:py-8 px-2 sm:px-4">
       <h1 className="text-3xl font-extrabold text-gray-900 mb-8">My Account</h1>
 
       <div className="flex flex-col md:flex-row gap-8">
         {/* Sidebar */}
         <div className="md:w-1/4">
-          <div className="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden sticky top-24">
+          <div className="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden md:sticky md:top-24">
             <button
               onClick={() => setActiveTab("profile")}
               className={`w-full flex items-center gap-3 px-6 py-4 text-left transition ${
@@ -112,7 +112,7 @@ const ProfilePage = () => {
         {/* Content Area */}
         <div className="md:w-3/4">
           {activeTab === "profile" && (
-            <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-8 animate-in fade-in slide-in-from-bottom-4">
+            <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-4 sm:p-8 animate-in fade-in slide-in-from-bottom-4">
               <h2 className="text-2xl font-bold text-gray-900 mb-6">Update Profile</h2>
               <form onSubmit={submitHandler} className="space-y-5 max-w-lg">
                 <div>
@@ -167,7 +167,7 @@ const ProfilePage = () => {
                         placeholder="123 Main St"
                       />
                     </div>
-                    <div className="grid grid-cols-2 gap-4">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                       <div>
                         <label className="block text-sm font-medium text-gray-700 mb-1">City</label>
                         <input
@@ -212,7 +212,7 @@ const ProfilePage = () => {
           )}
 
           {activeTab === "orders" && (
-            <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-8 animate-in fade-in slide-in-from-bottom-4">
+            <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-4 sm:p-8 animate-in fade-in slide-in-from-bottom-4">
               <h2 className="text-2xl font-bold text-gray-900 mb-6">Order History</h2>
               
               {loadingOrders ? (

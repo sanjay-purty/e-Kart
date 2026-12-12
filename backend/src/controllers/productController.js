@@ -2,35 +2,50 @@ import Product from "../models/Product.js";
 import productsData from "../data/products.js";
 import mongoose from "mongoose";
 
+const escapeRegex = (value) => value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+
 // @desc    Fetch all products
 // @route   GET /api/products
 // @access  Public
 const getProducts = async (req, res) => {
   try {
-    // If DB is not connected, return local data
+    // If DB is not connected, filter the local data
     if (mongoose.connection.readyState !== 1) {
       console.log("Serving products from MOCK DATA");
-      return res.json(productsData);
+      const keyword = req.query.keyword?.trim().toLowerCase();
+
+      if (!keyword) {
+        return res.json(productsData);
+      }
+
+      const filteredProducts = productsData.filter((product) =>
+        [product.name, product.description, product.category]
+          .filter(Boolean)
+          .some((value) => value.toLowerCase().includes(keyword))
+      );
+
+      return res.json(filteredProducts);
     }
 
-    const keyword = req.query.keyword
+    const searchKeyword = req.query.keyword?.trim();
+    const keyword = searchKeyword
       ? {
           $or: [
             {
               name: {
-                $regex: req.query.keyword,
+                $regex: escapeRegex(searchKeyword),
                 $options: "i",
               },
             },
             {
               description: {
-                $regex: req.query.keyword,
+                $regex: escapeRegex(searchKeyword),
                 $options: "i",
               },
             },
             {
               category: {
-                $regex: req.query.keyword,
+                $regex: escapeRegex(searchKeyword),
                 $options: "i",
               },
             },

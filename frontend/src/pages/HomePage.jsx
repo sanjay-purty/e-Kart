@@ -42,8 +42,8 @@ const HomePage = () => {
             />
             <div className="absolute inset-0 bg-gradient-to-r from-gray-900 via-gray-900/80 to-transparent"></div>
           </div>
-          <div className="relative px-8 py-20 md:py-32 lg:px-16 max-w-3xl">
-            <h1 className="text-4xl md:text-6xl font-black mb-6 leading-tight tracking-tight">
+          <div className="relative px-5 sm:px-8 py-12 sm:py-20 md:py-32 lg:px-16 max-w-3xl">
+            <h1 className="text-3xl sm:text-4xl md:text-6xl font-black mb-6 leading-tight tracking-tight">
               Discover <span className="text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 to-purple-400">Premium</span> Lifestyle Products.
             </h1>
             <p className="text-lg md:text-xl text-gray-300 mb-10 max-w-xl leading-relaxed">

@@ -1,31 +1,32 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { useNavigate, useLocation } from "react-router-dom";
 import { Search } from "lucide-react";
 
 const SearchBar = () => {
   const navigate = useNavigate();
   const location = useLocation();
-  const [keyword, setKeyword] = useState(() => {
+  const [keyword, setKeyword] = useState("");
+
+  useEffect(() => {
     const searchParams = new URLSearchParams(location.search);
-    return searchParams.get("keyword") || "";
-  });
+    setKeyword(searchParams.get("keyword") || "");
+  }, [location.search]);
 
   const submitHandler = (e) => {
     e.preventDefault();
-    const searchParams = new URLSearchParams(location.search);
-    if (keyword.trim()) {
-      searchParams.set("keyword", keyword);
+    const trimmedKeyword = keyword.trim();
+
+    if (trimmedKeyword) {
+      navigate(`/?keyword=${encodeURIComponent(trimmedKeyword)}`);
     } else {
-      searchParams.delete("keyword");
+      navigate("/");
     }
-    navigate(`/?${searchParams.toString()}`);
   };
 
   return (
     <form onSubmit={submitHandler} className="relative flex w-full max-w-md">
       <input
         type="text"
-        name="q"
         value={keyword}
         onChange={(e) => setKeyword(e.target.value)}
         placeholder="Search products..."
@@ -33,6 +34,7 @@ const SearchBar = () => {
       />
       <button
         type="submit"
+        aria-label="Search products"
         className="absolute right-0 top-0 h-full px-3 text-gray-500 hover:text-indigo-600 transition"
       >
         <Search size={18} />

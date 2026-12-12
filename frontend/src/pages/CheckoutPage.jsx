@@ -76,12 +76,12 @@ const CheckoutPage = () => {
   }
 
   return (
-    <div className="py-6 max-w-4xl mx-auto">
-      <h1 className="text-3xl font-extrabold text-gray-900 mb-8">Checkout</h1>
+    <div className="py-4 sm:py-6 max-w-4xl mx-auto">
+      <h1 className="text-2xl sm:text-3xl font-extrabold text-gray-900 mb-6 sm:mb-8">Checkout</h1>
 
       <div className="flex flex-col md:flex-row gap-8">
         <div className="md:w-2/3">
-          <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-8">
+          <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-4 sm:p-8">
             <h2 className="text-xl font-bold text-gray-900 mb-6">Shipping Details</h2>
             <form onSubmit={placeOrderHandler} className="space-y-4">
               <div>
@@ -94,7 +94,7 @@ const CheckoutPage = () => {
                   className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-600 outline-none"
                 />
               </div>
-              <div className="grid grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
                   <label className="block text-sm font-medium text-gray-700 mb-1">City</label>
                   <input
@@ -131,7 +131,7 @@ const CheckoutPage = () => {
         </div>
 
         <div className="md:w-1/3">
-          <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 sticky top-24">
+          <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 lg:sticky lg:top-24">
             <h2 className="text-xl font-bold text-gray-900 mb-6">Order Summary</h2>
             
             <div className="space-y-4 mb-6">

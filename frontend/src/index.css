@@ -1,7 +1,54 @@
 @import "tailwindcss";
 
 @layer base {
+  html {
+    min-width: 320px;
+    overflow-x: hidden;
+  }
+
   body {
-    @apply bg-gray-50 text-gray-900 antialiased;
+    background-color: #f9fafb;
+    color: #111827;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    min-width: 320px;
+    overflow-x: hidden;
+  }
+
+  img,
+  svg,
+  video {
+    max-width: 100%;
+  }
+
+  button,
+  input,
+  select,
+  textarea {
+    font: inherit;
+  }
+}
+
+@media (max-width: 640px) {
+  main.container {
+    padding-left: 0.75rem;
+    padding-right: 0.75rem;
+  }
+
+  input,
+  button,
+  select,
+  textarea {
+    max-width: 100%;
+  }
+
+  .container {
+    width: 100%;
+  }
+}
+
+@media (max-width: 420px) {
+  html {
+    font-size: 15px;
   }
 }

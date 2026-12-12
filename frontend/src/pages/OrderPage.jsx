@@ -73,7 +73,7 @@ const OrderPage = () => {
   }
 
   return (
-    <div className="max-w-5xl mx-auto py-8 px-4 animate-in fade-in">
+    <div className="max-w-5xl mx-auto py-4 sm:py-8 px-2 sm:px-4 animate-in fade-in">
       <Link to="/profile" className="inline-flex items-center gap-2 text-indigo-600 hover:text-indigo-800 font-medium mb-6 transition">
         <ArrowLeft size={18} /> Back to My Orders
       </Link>
@@ -83,7 +83,7 @@ const OrderPage = () => {
           <h1 className="text-3xl font-extrabold text-gray-900 mb-2">Order Details</h1>
           <p className="text-gray-500 mb-8">Order ID: <span className="font-mono bg-gray-100 px-2 py-1 rounded text-sm">{order._id}</span></p>
 
-          <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 mb-8">
+          <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-4 sm:p-6 mb-8">
             <div className="flex items-center justify-between mb-6">
               <h2 className="text-xl font-bold text-gray-900">Where is my order?</h2>
               <span className={`px-3 py-1 rounded-full text-xs font-bold ${
@@ -102,7 +102,7 @@ const OrderPage = () => {
                 This order has been cancelled.
               </div>
             ) : (
-              <div className="grid grid-cols-5 gap-2">
+              <div className="grid grid-cols-2 sm:grid-cols-5 gap-3 sm:gap-2">
                 {trackingSteps.map((step, index) => {
                   const StepIcon = step.icon;
                   const complete = index <= activeStatusIndex;
@@ -180,7 +180,7 @@ const OrderPage = () => {
             )}
           </div>
 
-          <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 mb-8">
+          <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-4 sm:p-6 mb-8">
             <h2 className="text-xl font-bold text-gray-900 mb-4 flex items-center gap-2 border-b pb-4">
               <Package className="text-indigo-500" /> Items in Order
             </h2>
@@ -222,7 +222,7 @@ const OrderPage = () => {
         </div>
 
         <div className="md:w-1/3">
-          <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 sticky top-24">
+          <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 lg:sticky lg:top-24">
             <h2 className="text-xl font-bold text-gray-900 mb-6">Order Summary</h2>
             
             <div className="space-y-3 mb-6 pb-6 border-b border-gray-100">

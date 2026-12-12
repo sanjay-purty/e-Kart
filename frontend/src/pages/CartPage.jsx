@@ -38,15 +38,15 @@ const CartPage = () => {
   }
 
   return (
-    <div className="py-6">
-      <h1 className="text-3xl font-extrabold text-gray-900 mb-8">Shopping Cart</h1>
+    <div className="py-4 sm:py-6">
+      <h1 className="text-2xl sm:text-3xl font-extrabold text-gray-900 mb-6 sm:mb-8">Shopping Cart</h1>
 
       <div className="flex flex-col lg:flex-row gap-8">
         <div className="lg:w-2/3">
           <div className="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
             <ul className="divide-y divide-gray-100">
               {cartItems.map((item) => (
-                <li key={item.product} className="p-6 flex flex-col sm:flex-row items-center gap-6 hover:bg-gray-50 transition">
+                <li key={item.product} className="p-4 sm:p-6 flex flex-col sm:flex-row items-center gap-4 sm:gap-6 hover:bg-gray-50 transition">
                   <div className="w-24 h-24 bg-gray-100 rounded-lg overflow-hidden flex-shrink-0">
                     <img
                       src={item.image || "/product-placeholder.svg"}
@@ -101,7 +101,7 @@ const CartPage = () => {
         </div>
 
         <div className="lg:w-1/3">
-          <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 sticky top-24">
+          <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 lg:sticky lg:top-24">
             <h2 className="text-xl font-bold text-gray-900 mb-6">Order Summary</h2>
             
             <div className="space-y-4 mb-6">
