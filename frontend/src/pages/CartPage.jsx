@@ -48,7 +48,15 @@ const CartPage = () => {
               {cartItems.map((item) => (
                 <li key={item.product} className="p-6 flex flex-col sm:flex-row items-center gap-6 hover:bg-gray-50 transition">
                   <div className="w-24 h-24 bg-gray-100 rounded-lg overflow-hidden flex-shrink-0">
-                    <img src={item.image} alt={item.name} className="w-full h-full object-cover" />
+                    <img
+                      src={item.image || "/product-placeholder.svg"}
+                      alt={item.name}
+                      onError={(event) => {
+                        event.currentTarget.onerror = null;
+                        event.currentTarget.src = "/product-placeholder.svg";
+                      }}
+                      className="w-full h-full object-cover"
+                    />
                   </div>
                   
                   <div className="flex-grow text-center sm:text-left">

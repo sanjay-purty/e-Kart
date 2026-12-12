@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="800" viewBox="0 0 800 800">
+  <rect width="800" height="800" rx="40" fill="#fffaf0"/>
+  <path d="M180 250C220 560 580 560 620 250" fill="none" stroke="#d4a72c" stroke-width="24" stroke-linecap="round"/>
+  <path d="M215 250C260 490 540 490 585 250" fill="none" stroke="#f4d675" stroke-width="8" stroke-linecap="round" stroke-dasharray="14 18"/>
+  <path d="M400 500l-62-62 62-62 62 62z" fill="#f0c94b" stroke="#b98916" stroke-width="14"/>
+  <circle cx="400" cy="438" r="24" fill="#fff7c2" stroke="#d6ad32" stroke-width="8"/>
+  <circle cx="400" cy="438" r="8" fill="#b98916"/>
+  <text x="400" y="150" text-anchor="middle" font-family="Arial, sans-serif" font-size="54" font-weight="700" fill="#715c20">Gold Necklace</text>
+</svg>

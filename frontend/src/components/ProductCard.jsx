@@ -7,9 +7,13 @@ const ProductCard = ({ product }) => {
     <div className="group bg-white rounded-3xl shadow-sm hover:shadow-2xl transition-all duration-300 flex flex-col h-full border border-gray-100 overflow-hidden transform hover:-translate-y-1">
       <Link to={`/product/${product._id}`} className="relative overflow-hidden aspect-square sm:aspect-w-4 sm:aspect-h-3 bg-gray-50 flex items-center justify-center p-4">
         <img
-          src={product.image}
+          src={product.image || "/product-placeholder.svg"}
           alt={product.name}
-          className="max-h-56 object-contain mix-blend-multiply group-hover:scale-110 transition-transform duration-500 drop-shadow-md"
+          onError={(event) => {
+            event.currentTarget.onerror = null;
+            event.currentTarget.src = "/product-placeholder.svg";
+          }}
+          className="w-full h-full object-contain mix-blend-multiply group-hover:scale-110 transition-transform duration-500 drop-shadow-md"
         />
         <div className="absolute inset-0 bg-black/0 group-hover:bg-black/5 transition-colors duration-300"></div>
       </Link>

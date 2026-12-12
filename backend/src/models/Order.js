@@ -30,6 +30,18 @@ const orderSchema = mongoose.Schema(
       required: true,
       default: 0.0,
     },
+    status: {
+      type: String,
+      enum: [
+        "Processing",
+        "Confirmed",
+        "Shipped",
+        "Out for delivery",
+        "Delivered",
+        "Cancelled",
+      ],
+      default: "Processing",
+    },
   },
   {
     timestamps: true,

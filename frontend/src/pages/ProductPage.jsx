@@ -60,8 +60,12 @@ const ProductPage = () => {
       <div className="bg-white rounded-3xl shadow-[0_8px_30px_rgb(0,0,0,0.04)] overflow-hidden flex flex-col md:flex-row border border-gray-100">
         <div className="md:w-1/2 bg-gray-50/50 flex justify-center items-center p-12">
           <img
-            src={product.image}
+            src={product.image || "/product-placeholder.svg"}
             alt={product.name}
+            onError={(event) => {
+              event.currentTarget.onerror = null;
+              event.currentTarget.src = "/product-placeholder.svg";
+            }}
             className="max-h-[400px] object-contain drop-shadow-2xl mix-blend-multiply hover:scale-105 transition-transform duration-500"
           />
         </div>

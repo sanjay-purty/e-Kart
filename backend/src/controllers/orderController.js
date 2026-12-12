@@ -15,6 +15,7 @@ const addOrderItems = async (req, res) => {
       user: req.user._id,
       itemsPrice,
       totalPrice,
+      status: "Processing",
     });
 
     const createdOrder = await order.save();
@@ -26,7 +27,7 @@ const addOrderItems = async (req, res) => {
 // @route   GET /api/orders/myorders
 // @access  Private
 const getMyOrders = async (req, res) => {
-  const orders = await Order.find({ user: req.user._id });
+  const orders = await Order.find({ user: req.user._id }).sort({ createdAt: -1 });
   res.json(orders);
 };
 
@@ -44,4 +45,27 @@ const getOrderById = async (req, res) => {
   }
 };
 
-export { addOrderItems, getMyOrders, getOrderById };
+// @desc    Update order status
+// @route   PATCH /api/orders/:id/status
+// @access  Admin
+const updateOrderStatus = async (req, res) => {
+  const allowedStatuses = ["Processing", "Confirmed", "Shipped", "Out for delivery", "Delivered", "Cancelled"];
+  const { status } = req.body;
+
+  if (!allowedStatuses.includes(status)) {
+    res.status(400).json({ message: "Invalid order status" });
+    return;
+  }
+
+  const order = await Order.findById(req.params.id);
+  if (!order) {
+    res.status(404);
+    throw new Error("Order not found");
+  }
+
+  order.status = status;
+  const updatedOrder = await order.save();
+  res.json(updatedOrder);
+};
+
+export { addOrderItems, getMyOrders, getOrderById, updateOrderStatus };

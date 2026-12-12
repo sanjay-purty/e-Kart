@@ -83,7 +83,7 @@ const products = [
   },
   {
     name: "Silver Cufflinks",
-    image: "https://images.unsplash.com/photo-1582239564619-75ea7085c7bb?q=80&w=1000&auto=format&fit=crop",
+    image: "/silver-cufflinks.jpg",
     description: "Elegant silver cufflinks for formal attire.",
     category: "Accessories",
     price: 55.00,
@@ -91,7 +91,7 @@ const products = [
   },
   {
     name: "Gold Plated Necklace",
-    image: "https://images.unsplash.com/photo-1599643478514-4a420800b462?q=80&w=1000&auto=format&fit=crop",
+    image: "/gold-necklace.jpg",
     description: "Beautiful gold-plated necklace with a delicate pendant.",
     category: "Accessories",
     price: 85.00,

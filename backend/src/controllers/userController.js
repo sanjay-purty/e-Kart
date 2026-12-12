@@ -5,10 +5,10 @@ import generateToken from "../utils/generateToken.js";
 // @route   POST /api/users/login
 // @access  Public
 const authUser = async (req, res) => {
-  const { email, password } = req.body;
-  
-  // Normalize email to lowercase for consistent lookup
-  const user = await User.findOne({ email: email.toLowerCase() });
+  const email = req.body.email?.trim().toLowerCase();
+  const { password } = req.body;
+
+  const user = await User.findOne({ email });
 
   if (user && (await user.matchPassword(password))) {
     res.json({
@@ -31,7 +31,15 @@ const authUser = async (req, res) => {
 // @route   POST /api/users
 // @access  Public
 const registerUser = async (req, res) => {
-  const { name, email, password } = req.body;
+  const name = req.body.name?.trim();
+  const email = req.body.email?.trim().toLowerCase();
+  const { password } = req.body;
+
+  if (!name || !email || !password) {
+    res.status(400).json({ message: "Name, email and password are required" });
+    return;
+  }
+
   const userExists = await User.findOne({ email });
 
   if (userExists) {
