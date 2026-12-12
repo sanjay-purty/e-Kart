@@ -12,12 +12,24 @@ const HomePage = () => {
   const location = useLocation();
   const searchParams = new URLSearchParams(location.search);
   const keyword = searchParams.get("keyword") || "";
+  const category = searchParams.get("category") || "";
+
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: "auto" });
+  }, [location.pathname, location.search]);
 
   useEffect(() => {
     const fetchProducts = async () => {
       try {
         setLoading(true);
-        const { data } = await axios.get(keyword ? `/api/products?keyword=${keyword}` : "/api/products");
+        setError(null);
+
+        const params = new URLSearchParams();
+        if (keyword) params.set("keyword", keyword);
+        if (category) params.set("category", category);
+
+        const query = params.toString();
+        const { data } = await axios.get(query ? `/api/products?${query}` : "/api/products");
         setProducts(data);
         setLoading(false);
       } catch (err) {
@@ -27,12 +39,12 @@ const HomePage = () => {
     };
 
     fetchProducts();
-  }, [keyword]);
+  }, [keyword, category]);
 
   return (
     <div className="animate-in fade-in pb-12">
       {/* Hero Section - Only show if not searching */}
-      {!keyword && (
+      {!keyword && !category && (
         <div className="relative overflow-hidden rounded-3xl bg-gray-900 text-white mb-16 shadow-2xl">
           <div className="absolute inset-0">
             <img 
@@ -50,16 +62,16 @@ const HomePage = () => {
               Elevate your everyday with our curated collection of electronics, fashion, and home essentials. Quality guaranteed.
             </p>
             <div className="flex flex-wrap gap-4">
-              <a href="#Electronics" className="bg-indigo-600 hover:bg-indigo-500 text-white px-8 py-4 rounded-full font-bold transition-all shadow-lg shadow-indigo-600/30 flex items-center gap-2">
+              <Link to="/?category=Electronics" className="bg-indigo-600 hover:bg-indigo-500 text-white px-8 py-4 rounded-full font-bold transition-all shadow-lg shadow-indigo-600/30 flex items-center gap-2">
                 Shop Now <ArrowRight size={20} />
-              </a>
+              </Link>
             </div>
           </div>
         </div>
       )}
 
       {/* Feature Highlights */}
-      {!keyword && (
+      {!keyword && !category && (
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-16 px-4">
           <div className="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 flex items-center gap-4 hover:shadow-md transition">
             <div className="bg-indigo-50 p-4 rounded-full text-indigo-600">
@@ -92,11 +104,18 @@ const HomePage = () => {
       )}
 
       {keyword ? (
-        <div className="mb-8 flex items-center justify-between bg-indigo-50 p-6 rounded-2xl border border-indigo-100">
-          <h1 className="text-2xl sm:text-3xl font-extrabold text-gray-900">
+        <div className="mb-8 flex items-center justify-between gap-3 bg-indigo-50 p-4 sm:p-6 rounded-2xl border border-indigo-100">
+          <h1 className="text-xl sm:text-3xl font-extrabold text-gray-900">
             Search Results for <span className="text-indigo-600">"{keyword}"</span>
           </h1>
-          <Link to="/" className="text-indigo-600 bg-white px-4 py-2 rounded-lg font-medium shadow-sm hover:shadow-md transition">Clear</Link>
+          <Link to="/" className="text-indigo-600 bg-white px-3 sm:px-4 py-2 rounded-lg font-medium shadow-sm hover:shadow-md transition whitespace-nowrap">Clear</Link>
+        </div>
+      ) : category ? (
+        <div className="mb-8 flex items-center justify-between gap-3 bg-indigo-50 p-4 sm:p-6 rounded-2xl border border-indigo-100">
+          <h1 className="text-xl sm:text-3xl font-extrabold text-gray-900">
+            <span className="text-indigo-600">{category}</span> Collection
+          </h1>
+          <Link to="/" className="text-indigo-600 bg-white px-3 sm:px-4 py-2 rounded-lg font-medium shadow-sm hover:shadow-md transition whitespace-nowrap">All Products</Link>
         </div>
       ) : (
         <div className="mb-10 text-center max-w-2xl mx-auto">

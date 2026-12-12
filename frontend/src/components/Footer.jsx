@@ -29,9 +29,9 @@ const Footer = () => {
             </h3>
             <ul className="space-y-3">
               <li><Link to="/" className="text-gray-400 hover:text-indigo-400 transition-colors flex items-center gap-2"><span className="text-gray-600">&rsaquo;</span> Home</Link></li>
-              <li><a href="/#Electronics" className="text-gray-400 hover:text-indigo-400 transition-colors flex items-center gap-2"><span className="text-gray-600">&rsaquo;</span> Electronics</a></li>
-              <li><a href="/#Furniture" className="text-gray-400 hover:text-indigo-400 transition-colors flex items-center gap-2"><span className="text-gray-600">&rsaquo;</span> Furniture</a></li>
-              <li><a href="/#Clothes" className="text-gray-400 hover:text-indigo-400 transition-colors flex items-center gap-2"><span className="text-gray-600">&rsaquo;</span> Clothes</a></li>
+              <li><Link to="/?category=Electronics" className="text-gray-400 hover:text-indigo-400 transition-colors flex items-center gap-2"><span className="text-gray-600">&rsaquo;</span> Electronics</Link></li>
+              <li><Link to="/?category=Furniture" className="text-gray-400 hover:text-indigo-400 transition-colors flex items-center gap-2"><span className="text-gray-600">&rsaquo;</span> Furniture</Link></li>
+              <li><Link to="/?category=Clothes" className="text-gray-400 hover:text-indigo-400 transition-colors flex items-center gap-2"><span className="text-gray-600">&rsaquo;</span> Clothes</Link></li>
               <li><Link to="/cart" className="text-gray-400 hover:text-indigo-400 transition-colors flex items-center gap-2"><span className="text-gray-600">&rsaquo;</span> Shopping Cart</Link></li>
             </ul>
           </div>

@@ -13,16 +13,19 @@ const getProducts = async (req, res) => {
     if (mongoose.connection.readyState !== 1) {
       console.log("Serving products from MOCK DATA");
       const keyword = req.query.keyword?.trim().toLowerCase();
+      const category = req.query.category?.trim().toLowerCase();
 
-      if (!keyword) {
-        return res.json(productsData);
-      }
+      const filteredProducts = productsData.filter((product) => {
+        const matchesKeyword =
+          !keyword ||
+          [product.name, product.description, product.category]
+            .filter(Boolean)
+            .some((value) => value.toLowerCase().includes(keyword));
 
-      const filteredProducts = productsData.filter((product) =>
-        [product.name, product.description, product.category]
-          .filter(Boolean)
-          .some((value) => value.toLowerCase().includes(keyword))
-      );
+        const matchesCategory =
+          !category || product.category?.toLowerCase() === category;
+        return matchesKeyword && matchesCategory;
+      });
 
       return res.json(filteredProducts);
     }

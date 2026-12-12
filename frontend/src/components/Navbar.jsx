@@ -1,5 +1,5 @@
 import React, { useState, useRef, useEffect } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useNavigate, useLocation } from "react-router-dom";
 import { ShoppingCart, User, LogOut, Package, ChevronDown, Menu, X } from "lucide-react";
 import { useAuth } from "../context/AuthContext";
 import { useCart } from "../context/CartContext";
@@ -9,6 +9,7 @@ const Navbar = () => {
   const { userInfo, logout } = useAuth();
   const { cartItems } = useCart();
   const navigate = useNavigate();
+  const location = useLocation();
   
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
@@ -35,18 +36,18 @@ const Navbar = () => {
 
   const handleCategoryClick = (category) => {
     setIsMobileMenuOpen(false);
-    navigate(`/#${category}`);
-    // A simple hack to scroll to the element since react-router hash links sometimes need help
-    setTimeout(() => {
-      const element = document.getElementById(category);
-      if (element) {
-        element.scrollIntoView({ behavior: "smooth" });
-      }
-    }, 100);
+    setIsDropdownOpen(false);
+    navigate(`/?category=${encodeURIComponent(category)}`);
   };
 
+  // Close mobile menu and dropdown on route change
+  useEffect(() => {
+    setIsDropdownOpen(false);
+    setIsMobileMenuOpen(false);
+  }, [location.pathname, location.search]);
+
   return (
-    <nav className="bg-white/80 backdrop-blur-md shadow-sm sticky top-0 z-50 border-b border-gray-100">
+    <nav className="sticky top-0 z-50 w-full min-h-[64px] bg-white/95 backdrop-blur-md shadow-sm border-b border-gray-100">
       <div className="container mx-auto px-2 sm:px-4 py-2 sm:py-3">
         <div className="flex justify-between items-center">
           
