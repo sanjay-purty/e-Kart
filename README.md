@@ -111,7 +111,7 @@ The main objective of E-Kart is to develop an interactive and responsive online 
 
 **Role:** Full-Stack & Flutter Developer
 
-**Portfolio:** https://sanjay-purty.vercel.app
+**Portfolio:** https://sanjay-purty-portfolio.netlify.app
 
 **GitHub:** https://github.com/sanjay-purty
 
